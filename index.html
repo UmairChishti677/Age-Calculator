@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Finder</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f10473, #060607, #4177c9);
+    }
+
+    .container {
+        background: rgba(57, 228, 5, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 40px 35px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(212, 201, 201, 0.4);
+    }
+
+    h1 {
+        color: #ffffff;
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        color: #b0b3c1;
+        margin-bottom: 8px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    input[type="date"] {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #444;
+        background: #1e1e30;
+        color: #fff;
+        font-size: 15px;
+        margin-bottom: 20px;
+        outline: none;
+    }
+
+    input[type="date"]:focus {
+        border-color: #6c63ff;
+    }
+
+    button {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #6c63ff, #4834d4);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+    }
+
+    .result {
+        margin-top: 25px;
+        padding: 18px;
+        border-radius: 10px;
+        background: rgba(108, 99, 255, 0.1);
+        border: 1px solid rgba(108, 99, 255, 0.3);
+        color: #fff;
+        display: none;
+    }
+
+    .result.active {
+        display: block;
+    }
+
+    .result h2 {
+        font-size: 28px;
+        color: #a29bfe;
+        margin-bottom: 5px;
+    }
+
+    .result p {
+        font-size: 13px;
+        color: #b0b3c1;
+        margin-top: 5px;
+    }
+
+    .error {
+        color: #ff6b6b;
+        font-size: 13px;
+        margin-top: -12px;
+        margin-bottom: 15px;
+        display: none;
+        text-align: left;
+    }
+
+    .error.active {
+        display: block;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1> Age Finder</h1>
+
+    <label for="dob">Select your Date of Birth</label>
+    <input type="date" id="dob">
+    <p class="error" id="errorMsg">Please select a valid date.</p>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="result">
+        <h2 id="ageYears"></h2>
+        <p id="ageDetails"></p>
+    </div>
+</div>
+
+<script>
+    // Prevent future dates
+    document.getElementById('dob').max = new Date().toISOString().split("T")[0];
+
+    function calculateAge() {
+        const dobInput = document.getElementById('dob').value;
+        const errorMsg = document.getElementById('errorMsg');
+        const resultBox = document.getElementById('result');
+
+        if (!dobInput) {
+            errorMsg.classList.add('active');
+            resultBox.classList.remove('active');
+            return;
+        }
+
+        errorMsg.classList.remove('active');
+
+        const dob = new Date(dobInput);
+        const today = new Date();
+
+        let years = today.getFullYear() - dob.getFullYear();
+        let months = today.getMonth() - dob.getMonth();
+        let days = today.getDate() - dob.getDate();
+
+        if (days < 0) {
+            months--;
+            const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+            days += lastMonth.getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        document.getElementById('ageYears').textContent = years + " Years";
+        document.getElementById('ageDetails').textContent =
+            months + " months, " + days + " days";
+
+        resultBox.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
